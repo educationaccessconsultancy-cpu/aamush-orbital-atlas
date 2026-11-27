@@ -57,6 +57,15 @@
 <script>
 'use strict';
 const API='https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=json';
+// CelesTrak updates GP groups approximately every two hours. Cache locally and
+// never poll repeatedly: this protects the source and avoids avoidable 403 blocks.
+const CACHE_KEY='aamush_orbital_atlas_gp_active_v1';
+const CACHE_TTL=2*60*60*1000;
+const BLOCK_KEY='aamush_orbital_atlas_celestrak_block_until';
+function readCatalogueCache(){try{const x=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(x&&Array.isArray(x.records)&&x.records.length)return x;}catch(e){}return null;}
+function saveCatalogueCache(records){try{localStorage.setItem(CACHE_KEY,JSON.stringify({savedAt:Date.now(),records}));}catch(e){console.warn('Local catalogue cache could not be saved:',e);}}
+function celestrakBlockedUntil(){try{return Number(localStorage.getItem(BLOCK_KEY)||0);}catch(e){return 0;}}
+function setCelestrakCooldown(ms){try{localStorage.setItem(BLOCK_KEY,String(Date.now()+ms));}catch(e){}}
 const $=id=>document.getElementById(id);
 let catalogue=[], visible=[], selected=null, satrec=null, marker=null, map=null, lastPosition=null, loading=false;
 const numberFmt=new Intl.NumberFormat('en-US');
@@ -87,25 +96,45 @@ function renderCatalogue(){
  $('catalogue').appendChild(frag);
  if(visible.length>1500){const note=document.createElement('div');note.className='empty';note.textContent='Showing first 1,500 matching records. Refine your search to narrow the catalogue.';$('catalogue').appendChild(note);}
 }
-async function loadCatalogue(){
- if(loading)return;loading=true;$('loadBtn').disabled=true;$('loadBtn').textContent='Loading…';$('catalogueState').textContent='RETRIEVING';setConnection('wait','Retrieving catalogue');setNotice('catalogueNotice','Contacting CelesTrak for the active GP catalogue…');
+async function loadCatalogue(force=false){
+ if(loading)return;loading=true;$('loadBtn').disabled=true;$('loadBtn').textContent='Loading…';
  try{
-  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),25000);
-  let response;try{response=await fetch(API,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});}finally{clearTimeout(timer);}
-  if(!response.ok)throw new Error('CelesTrak returned HTTP '+response.status+'. The catalogue service may be unavailable or rate-limiting requests.');
+  const cached=readCatalogueCache();
+  if(cached){
+   catalogue=cached.records.filter(x=>x&&getNorad(x)>0);
+   $('metricCount').textContent=numberFmt.format(catalogue.length);$('catalogueState').textContent='LOADED';
+   renderCatalogue();
+   const age=Math.max(0,Date.now()-cached.savedAt),ageText=age<60000?'just now':Math.round(age/60000)+' minutes ago';
+   setConnection('ok','Cached catalogue');
+   setNotice('catalogueNotice','Loaded '+numberFmt.format(catalogue.length)+' previously retrieved CelesTrak records from this device ('+ageText+'). The cache is reused for two hours to comply with CelesTrak update policy.','success');
+   if(age<CACHE_TTL){return;}
+  }
+  const blockedUntil=celestrakBlockedUntil();
+  if(blockedUntil>Date.now()){
+   const mins=Math.ceil((blockedUntil-Date.now())/60000);
+   if(!cached){$('catalogueState').textContent='SOURCE COOLDOWN';setConnection('bad','CelesTrak cooldown');setNotice('catalogueNotice','CelesTrak requests are paused on this device for approximately '+mins+' more minute(s) after a previous HTTP 403. Repeated requests will not clear a provider-side block. Try again after the cooldown or use an existing cached catalogue.','error');}
+   return;
+  }
+  $('catalogueState').textContent='RETRIEVING';setConnection('wait','Retrieving catalogue');setNotice('catalogueNotice','Requesting the active CelesTrak GP catalogue. Requests are limited to one per two-hour update interval.');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);let response;
+  try{response=await fetch(API,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});}finally{clearTimeout(timer);}
+  if(response.status===403){setCelestrakCooldown(CACHE_TTL);throw new Error('CelesTrak returned HTTP 403 (Forbidden). The provider may have temporarily blocked this network address under its download policy. The application has paused further requests for two hours; do not repeatedly press Load catalogue.');}
+  if(!response.ok)throw new Error('CelesTrak returned HTTP '+response.status+'. This is a retrieval failure, not an SGP4 calculation failure.');
   const data=await response.json();if(!Array.isArray(data)||!data.length)throw new Error('The catalogue response was empty or had an unexpected format.');
   catalogue=data.filter(x=>x&&getNorad(x)>0);if(!catalogue.length)throw new Error('Catalogue retrieved, but no valid NORAD records were found.');
-  $('metricCount').textContent=numberFmt.format(catalogue.length);$('catalogueState').textContent='LOADED';setConnection('ok','Catalogue available');setNotice('catalogueNotice','Successfully retrieved '+numberFmt.format(catalogue.length)+' records from CelesTrak. Orbital positions are calculated locally from each record’s published elements.','success');renderCatalogue();
- }catch(err){const msg=err.name==='AbortError'?'Catalogue retrieval timed out after 25 seconds. Check your internet connection and try again.':err.message||'Unknown retrieval error.';$('catalogueState').textContent='RETRIEVAL FAILED';setConnection('bad','Retrieval failed');setNotice('catalogueNotice','RETRIEVAL FAILURE: '+msg,'error');}
+  saveCatalogueCache(catalogue);try{localStorage.removeItem(BLOCK_KEY);}catch(e){}
+  $('metricCount').textContent=numberFmt.format(catalogue.length);$('catalogueState').textContent='LOADED';setConnection('ok','Catalogue available');setNotice('catalogueNotice','Successfully retrieved '+numberFmt.format(catalogue.length)+' records from CelesTrak and saved a two-hour local cache. Positions are calculated locally from published orbital elements.','success');renderCatalogue();
+ }catch(err){const msg=err.name==='AbortError'?'Catalogue retrieval timed out after 25 seconds. Check connectivity before retrying.':err.message||'Unknown retrieval error.';$('catalogueState').textContent='RETRIEVAL FAILED';setConnection('bad','Retrieval failed');setNotice('catalogueNotice','RETRIEVAL FAILURE: '+msg,'error');}
  finally{loading=false;$('loadBtn').disabled=false;$('loadBtn').textContent='Load catalogue';}
 }
 async function searchRemote(){
  const q=$('searchInput').value.trim();if(!q){renderCatalogue();return;}
  const isId=/^\d+$/.test(q);if(catalogue.length){renderCatalogue();if(visible.length){selectObject(visible[0]);return;}}
  const url='https://celestrak.org/NORAD/elements/gp.php?'+(isId?'CATNR=':'NAME=')+encodeURIComponent(q)+'&FORMAT=json';
+ const blockedUntil=celestrakBlockedUntil();if(blockedUntil>Date.now()){setNotice('catalogueNotice','DIRECT LOOKUP PAUSED: CelesTrak previously returned HTTP 403. Further requests are paused for '+Math.ceil((blockedUntil-Date.now())/60000)+' minute(s) to avoid repeated blocked requests.','error');return;}
  $('searchBtn').disabled=true;$('searchBtn').textContent='…';setNotice('catalogueNotice','Searching CelesTrak directly for '+q+'…');
- try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('Remote lookup returned HTTP '+r.status+'.');const data=await r.json();if(!Array.isArray(data)||!data.length)throw new Error('No matching orbital object was returned by CelesTrak.');const found=data.filter(x=>getNorad(x)>0);if(!found.length)throw new Error('The response contained no valid NORAD records.');for(const s of found)if(!catalogue.some(x=>getNorad(x)===getNorad(s)))catalogue.push(s);$('metricCount').textContent=numberFmt.format(catalogue.length);renderCatalogue();selectObject(found[0]);setNotice('catalogueNotice','Remote lookup returned '+found.length+' matching record(s).','success');}
- catch(err){setNotice('catalogueNotice','LOOKUP FAILURE: '+(err.message||'Unknown error.'),'error');}
+ try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('Remote lookup returned HTTP '+r.status+'.');const data=await r.json();if(!Array.isArray(data)||!data.length)throw new Error('No matching orbital object was returned by CelesTrak.');const found=data.filter(x=>getNorad(x)>0);if(!found.length)throw new Error('The response contained no valid NORAD records.');for(const s of found)if(!catalogue.some(x=>getNorad(x)===getNorad(s)))catalogue.push(s);saveCatalogueCache(catalogue);$('metricCount').textContent=numberFmt.format(catalogue.length);renderCatalogue();selectObject(found[0]);setNotice('catalogueNotice','Remote lookup returned '+found.length+' matching record(s).','success');}
+ catch(err){if(String(err.message||'').includes('HTTP 403'))setCelestrakCooldown(CACHE_TTL);setNotice('catalogueNotice','LOOKUP FAILURE: '+(err.message||'Unknown error.'),'error');}
  finally{$('searchBtn').disabled=false;$('searchBtn').textContent='Search';}
 }
 function selectObject(s){selected=s;try{satrec=buildSatrec(s);}catch(err){satrec=null;updateSelectedHeader();clearPosition();setNotice('calculationNotice','CALCULATION UNAVAILABLE: '+err.message,'error');renderCatalogue();return;}
