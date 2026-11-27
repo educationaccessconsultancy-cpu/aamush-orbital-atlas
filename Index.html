@@ -1,0 +1,2111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071522">
+<meta name="description" content="AAMUSH ORBITAL ATLAS — Independent satellite, spacecraft and orbital-object intelligence platform.">
+<title>AAMUSH ORBITAL ATLAS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#071522;
+  --panel:#0d2030;
+  --panel2:#10283b;
+  --border:#20394c;
+  --text:#e8f0f6;
+  --muted:#8fa7b9;
+  --cyan:#42c9e8;
+  --blue:#327bd4;
+  --gold:#d9b66b;
+  --green:#36c995;
+  --red:#ee7474;
+  --sidebar:255px;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+}
+
+button,input,select {font:inherit}
+button {cursor:pointer}
+
+.app {min-height:100vh}
+
+.sidebar {
+  position:fixed;
+  inset:0 auto 0 0;
+  width:var(--sidebar);
+  background:#091a28;
+  border-right:1px solid var(--border);
+  padding:25px 17px;
+  overflow-y:auto;
+  z-index:20;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:4px 7px 27px;
+  border-bottom:1px solid var(--border);
+}
+
+.brand-icon {
+  width:43px;
+  height:43px;
+  border:1px solid var(--cyan);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:var(--cyan);
+  font-size:23px;
+  background:#102d40;
+}
+
+.brand-name {
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.brand-sub {
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:1.5px;
+  margin-top:5px;
+}
+
+.nav-heading {
+  color:#6e899c;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  margin:25px 9px 10px;
+}
+
+.nav-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:12px 13px;
+  margin:3px 0;
+  background:transparent;
+  color:#a8bac8;
+  border:0;
+  border-radius:8px;
+  text-align:left;
+  font-size:13px;
+  transition:.2s;
+}
+
+.nav-item:hover,.nav-item.active {
+  background:#142f43;
+  color:var(--cyan);
+}
+
+.nav-icon {
+  width:19px;
+  text-align:center;
+  font-size:16px;
+}
+
+.sidebar-footer {
+  margin-top:35px;
+  padding:15px 10px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+}
+
+.main {
+  margin-left:var(--sidebar);
+  min-height:100vh;
+}
+
+.topbar {
+  height:72px;
+  padding:0 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  background:#091a28;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.topbar-left {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.menu-toggle {
+  display:none;
+  background:transparent;
+  border:0;
+  color:var(--text);
+  font-size:22px;
+}
+
+.breadcrumb {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.breadcrumb strong {color:var(--text)}
+
+.status {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.status-dot {
+  width:8px;
+  height:8px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 9px #36c99580;
+}
+
+.top-actions {
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+
+.clock {
+  font-family:"Space Mono",monospace;
+  font-size:11px;
+  color:var(--cyan);
+}
+
+.content {
+  padding:30px;
+  max-width:1650px;
+  margin:auto;
+}
+
+.page {display:none}
+.page.active {display:block}
+
+.page-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:15px;
+  margin-bottom:26px;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:9px;
+}
+
+h1 {
+  font-size:27px;
+  letter-spacing:-.7px;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:9px;
+  line-height:1.7;
+}
+
+.btn {
+  background:#15364c;
+  color:var(--cyan);
+  border:1px solid #28516a;
+  padding:10px 15px;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.btn:hover {background:#204d67}
+
+.btn-primary {
+  background:#147b9c;
+  border-color:#28a5c6;
+  color:white;
+}
+
+.btn-primary:hover {background:#1993b5}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.stat-card {
+  padding:20px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+
+.stat-label {
+  color:var(--muted);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.stat-value {
+  font-family:"Space Mono",monospace;
+  font-size:25px;
+  font-weight:700;
+  margin:14px 0 7px;
+}
+
+.stat-note {
+  color:#7893a7;
+  font-size:10px;
+}
+
+.accent {color:var(--cyan)}
+.gold {color:var(--gold)}
+.green {color:var(--green)}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin-bottom:20px;
+  overflow:hidden;
+}
+
+.panel-header {
+  padding:17px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  gap:12px;
+}
+
+.panel-title {
+  font-size:13px;
+  font-weight:700;
+}
+
+.panel-body {padding:20px}
+
+.dashboard-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:20px;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 80% 30%,#15516b88,transparent 45%),
+    linear-gradient(115deg,#102d42,#0b1b2b);
+  border:1px solid #23475c;
+  border-radius:12px;
+  padding:34px;
+  margin-bottom:23px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after {
+  content:"◉";
+  position:absolute;
+  right:35px;
+  top:10px;
+  font-size:150px;
+  color:#42c9e812;
+}
+
+.hero h1 {
+  max-width:600px;
+  font-size:32px;
+  line-height:1.3;
+}
+
+.hero p {
+  color:#a5bdcd;
+  max-width:570px;
+  font-size:12px;
+  line-height:1.9;
+  margin:15px 0 22px;
+}
+
+.hero-buttons {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  position:relative;
+  z-index:1;
+}
+
+.data-banner {
+  padding:12px 15px;
+  border:1px solid #725d35;
+  border-radius:7px;
+  color:#d9bd83;
+  background:#3a3020;
+  font-size:11px;
+  line-height:1.7;
+  margin-bottom:20px;
+}
+
+.search-area {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+}
+
+.search-input {
+  flex:1;
+  min-width:180px;
+  padding:11px 13px;
+  border:1px solid var(--border);
+  background:#081927;
+  color:var(--text);
+  border-radius:7px;
+  outline:none;
+  font-size:12px;
+}
+
+.search-input:focus {border-color:var(--cyan)}
+
+select {
+  padding:10px 12px;
+  background:#10283b;
+  border:1px solid var(--border);
+  border-radius:7px;
+  color:var(--text);
+  font-size:11px;
+  min-width:130px;
+}
+
+.table-wrap {overflow-x:auto}
+
+table {
+  border-collapse:collapse;
+  width:100%;
+  min-width:700px;
+}
+
+th {
+  padding:13px 16px;
+  text-align:left;
+  font-size:9px;
+  color:#7994a8;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  background:#0a1c2b;
+}
+
+td {
+  padding:14px 16px;
+  font-size:11px;
+  border-top:1px solid #1b3446;
+  color:#c3d2dc;
+}
+
+tbody tr:hover {background:#142b3b}
+
+.object-name {
+  color:#e6f1f7;
+  font-weight:700;
+}
+
+.object-id {
+  color:#7898ad;
+  font-family:"Space Mono",monospace;
+  font-size:10px;
+  margin-top:5px;
+}
+
+.tag {
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:5px;
+  background:#183a4d;
+  color:#7ed6e9;
+  font-size:9px;
+}
+
+.tag.demo {background:#40341e;color:#e3c77f}
+.tag.error {background:#442626;color:#f2a0a0}
+
+.table-action {
+  border:0;
+  background:transparent;
+  color:var(--cyan);
+  font-size:11px;
+}
+
+.empty-state {
+  padding:35px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.pagination {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  color:var(--muted);
+  font-size:10px;
+  border-top:1px solid var(--border);
+}
+
+.pagination-buttons {display:flex;gap:7px}
+
+.small-btn {
+  background:#142f43;
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:5px;
+  padding:7px 11px;
+  font-size:10px;
+}
+
+.small-btn:disabled {opacity:.35;cursor:not-allowed}
+
+.info-list {display:grid;gap:0}
+
+.info-row {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+  font-size:11px;
+}
+
+.info-row:last-child {border-bottom:0}
+.info-row span:first-child {color:var(--muted)}
+.info-row span:last-child {text-align:right;color:#dce9f1}
+
+.orbit-visual {
+  min-height:250px;
+  background:
+    radial-gradient(circle at center,#17466a 0,#0d263b 24%,#081927 70%);
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.orbit-circle {
+  width:170px;
+  height:170px;
+  border:1px solid #34779b;
+  border-radius:50%;
+  position:absolute;
+  transform:rotate(-25deg) scaleX(1.65);
+}
+
+.orbit-circle.second {
+  width:210px;
+  height:210px;
+  border-color:#d9b66b70;
+  transform:rotate(50deg) scaleX(1.4);
+}
+
+.earth {
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#5bc3df,#17608e 55%,#0b2943);
+  box-shadow:0 0 35px #42c9e855;
+  z-index:2;
+}
+
+.orbit-caption {
+  position:absolute;
+  bottom:15px;
+  color:#8daec0;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+
+.feature-card {
+  padding:18px;
+  background:#10283a;
+  border:1px solid var(--border);
+  border-radius:9px;
+}
+
+.feature-icon {
+  font-size:22px;
+  margin-bottom:14px;
+}
+
+.feature-card h3 {
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.feature-card p {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+}
+
+.detail-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.detail-empty {
+  text-align:center;
+  padding:45px 20px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.form-field label {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:7px;
+}
+
+.form-field input,.form-field select {
+  width:100%;
+  padding:11px;
+  background:#081927;
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:6px;
+  font-size:11px;
+}
+
+.form-field.full {grid-column:1/-1}
+
+pre {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:#a7c2d3;
+  font-size:10px;
+  line-height:1.7;
+}
+
+.footer {
+  padding:22px 30px;
+  border-top:1px solid var(--border);
+  color:#647e91;
+  font-size:10px;
+  line-height:1.8;
+  margin-top:35px;
+}
+
+.toast {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:#153c4e;
+  border:1px solid #32728b;
+  color:white;
+  padding:13px 18px;
+  border-radius:7px;
+  font-size:11px;
+  display:none;
+  z-index:50;
+  max-width:350px;
+}
+
+.loading {
+  display:inline-block;
+  width:12px;
+  height:12px;
+  border:2px solid #4e7186;
+  border-top-color:var(--cyan);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+
+@keyframes spin {to{transform:rotate(360deg)}}
+
+@media(max-width:1050px) {
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .dashboard-grid {grid-template-columns:1fr}
+}
+
+@media(max-width:700px) {
+  :root {--sidebar:260px}
+  .sidebar {
+    transform:translateX(-100%);
+    transition:.25s;
+  }
+  .sidebar.open {transform:translateX(0)}
+  .main {margin-left:0}
+  .menu-toggle {display:block}
+  .topbar {padding:0 15px;height:62px}
+  .content {padding:19px 14px}
+  .stats {gap:9px}
+  .stat-card {padding:14px}
+  .stat-value {font-size:20px}
+  .hero {padding:24px 19px}
+  .hero h1 {font-size:24px}
+  .page-heading {flex-direction:column}
+  .feature-grid {grid-template-columns:1fr 1fr}
+  .detail-grid {grid-template-columns:1fr}
+  .form-grid {grid-template-columns:1fr}
+  .form-field.full {grid-column:auto}
+  .clock {display:none}
+  .footer {padding:18px}
+}
+
+@media(max-width:400px) {
+  .feature-grid {grid-template-columns:1fr}
+  .stats {grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">◎</div>
+    <div>
+      <div class="brand-name">AAMUSH</div>
+      <div class="brand-sub">ORBITAL ATLAS</div>
+    </div>
+  </div>
+
+  <div class="nav-heading">MAIN PLATFORM</div>
+  <button class="nav-item active" data-page="overview">
+    <span class="nav-icon">⌂</span> Overview
+  </button>
+  <button class="nav-item" data-page="catalogue">
+    <span class="nav-icon">◉</span> Orbital Catalogue
+  </button>
+  <button class="nav-item" data-page="tracking">
+    <span class="nav-icon">◎</span> Satellite Tracking
+  </button>
+  <button class="nav-item" data-page="object">
+    <span class="nav-icon">⌕</span> Object Intelligence
+  </button>
+
+  <div class="nav-heading">DATA & ANALYSIS</div>
+  <button class="nav-item" data-page="classification">
+    <span class="nav-icon">▤</span> Object Classification
+  </button>
+  <button class="nav-item" data-page="sources">
+    <span class="nav-icon">⇄</span> Data Sources
+  </button>
+  <button class="nav-item" data-page="methodology">
+    <span class="nav-icon">⌘</span> Methodology
+  </button>
+
+  <div class="nav-heading">SYSTEM</div>
+  <button class="nav-item" data-page="about">
+    <span class="nav-icon">ⓘ</span> About the Atlas
+  </button>
+
+  <div class="sidebar-footer">
+    INDEPENDENT SPACE INTELLIGENCE<br>
+    AAMUSH TECHNOLOGIES TANZANIA LTD.<br><br>
+    PLATFORM VERSION 1.0.0<br>
+    © 2026 AAMUSH
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <div class="breadcrumb">AAMUSH / <strong id="breadcrumb">Overview</strong></div>
+  </div>
+  <div class="top-actions">
+    <div class="status">
+      <span class="status-dot"></span>
+      <span id="connectionStatus">INITIALISING</span>
+    </div>
+    <div class="clock" id="clock">--:--:-- UTC</div>
+  </div>
+</header>
+
+<div class="content">
+
+<!-- OVERVIEW -->
+
+<section class="page active" id="overview">
+
+  <div class="hero">
+    <div class="eyebrow">INDEPENDENT ORBITAL INTELLIGENCE</div>
+    <h1>Explore Earth's Orbital Environment.</h1>
+    <p>
+      AAMUSH ORBITAL ATLAS is an independent platform for exploring
+      satellites, spacecraft, orbital objects and publicly available
+      orbital information. Discover catalogue records and examine
+      orbital data through a unified interface.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn btn-primary" onclick="navigate('catalogue')">
+        Explore Catalogue →
+      </button>
+      <button class="btn" onclick="navigate('sources')">
+        Data Sources
+      </button>
+    </div>
+  </div>
+
+  <div class="data-banner">
+    DATA INTEGRITY NOTICE: Catalogue figures are populated from the
+    external data provider when available. Sample records, where shown,
+    are explicitly identified. Orbital positions are not displayed as
+    live measurements unless successfully calculated from current
+    orbital elements.
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Catalogue Records</div>
+      <div class="stat-value accent" id="totalObjects">—</div>
+      <div class="stat-note" id="catalogueStatus">Awaiting data source</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Active Satellites</div>
+      <div class="stat-value green" id="activeObjects">—</div>
+      <div class="stat-note">Provider classification</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Debris Records</div>
+      <div class="stat-value gold" id="debrisObjects">—</div>
+      <div class="stat-note">When classified by source</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Data Availability</div>
+      <div class="stat-value accent" id="availability">OFFLINE</div>
+      <div class="stat-note" id="lastUpdated">Not yet retrieved</div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Recent Catalogue Records</div>
+        <button class="table-action" onclick="navigate('catalogue')">
+          View all →
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Object</th>
+              <th>NORAD ID</th>
+              <th>Class</th>
+            </tr>
+          </thead>
+          <tbody id="recentTable">
+            <tr><td colspan="3" class="empty-state">
+              Catalogue data has not been retrieved.
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Orbital Environment</div>
+        <span class="tag">SCHEMATIC</span>
+      </div>
+      <div class="orbit-visual">
+        <div class="orbit-circle"></div>
+        <div class="orbit-circle second"></div>
+        <div class="earth"></div>
+        <div class="orbit-caption">EARTH ORBIT — ILLUSTRATIVE ONLY</div>
+      </div>
+      <div class="panel-body">
+        <div class="info-row">
+          <span>Orbital data</span>
+          <span>Provider dependent</span>
+        </div>
+        <div class="info-row">
+          <span>Position calculation</span>
+          <span>Requires SGP4</span>
+        </div>
+        <div class="info-row">
+          <span>Live tracking</span>
+          <span>Not yet established</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Platform Capabilities</div>
+    </div>
+    <div class="panel-body">
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">◉</div>
+          <h3>Orbital Catalogue</h3>
+          <p>Search satellite records by name, NORAD identification number and object classification.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">◎</div>
+          <h3>Object Intelligence</h3>
+          <p>Inspect orbital elements, catalogue metadata and available object information.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⌖</div>
+          <h3>Satellite Tracking</h3>
+          <p>Prepare orbital tracking using retrieved orbital elements and validated calculations.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">▤</div>
+          <h3>Classification</h3>
+          <p>Organise spacecraft, rocket bodies, debris and other catalogue categories.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⇄</div>
+          <h3>External Data</h3>
+          <p>Connect public orbital catalogues and retrieve available orbital records.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⌘</div>
+          <h3>Research Framework</h3>
+          <p>Maintain transparency between observations, source records and calculated results.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- CATALOGUE -->
+
+<section class="page" id="catalogue">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">OBJECT DATABASE</div>
+      <h1>Orbital Object Catalogue</h1>
+      <p class="subtitle">
+        Search and examine satellite and orbital-object catalogue records.
+      </p>
+    </div>
+    <button class="btn btn-primary" onclick="loadCatalogue()">
+      ↻ Refresh Catalogue
+    </button>
+  </div>
+
+  <div class="data-banner">
+    The catalogue uses publicly available CelesTrak General Perturbations
+    data when the provider is accessible. The number of retrieved records
+    is displayed only after a successful response.
+  </div>
+
+  <div class="panel">
+    <div class="search-area">
+      <input class="search-input" id="searchInput"
+        placeholder="Search object name or NORAD catalogue number..."
+        oninput="applyFilters()">
+
+      <select id="classFilter" onchange="applyFilters()">
+        <option value="all">All object classes</option>
+        <option value="PAYLOAD">Payload</option>
+        <option value="ROCKET BODY">Rocket Body</option>
+        <option value="DEBRIS">Debris</option>
+        <option value="UNKNOWN">Unknown</option>
+      </select>
+
+      <select id="sortFilter" onchange="applyFilters()">
+        <option value="name">Sort: Name</option>
+        <option value="id">Sort: NORAD ID</option>
+        <option value="reverse">Sort: Reverse name</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Orbital Object</th>
+            <th>NORAD ID</th>
+            <th>Object Class</th>
+            <th>Inclination</th>
+            <th>Period</th>
+            <th>Source</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="catalogueTable">
+          <tr>
+            <td colspan="7" class="empty-state">
+              <span class="loading"></span><br><br>
+              Awaiting catalogue retrieval.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <span id="pageInfo">No records loaded</span>
+      <div class="pagination-buttons">
+        <button class="small-btn" id="previousPage" onclick="changePage(-1)" disabled>Previous</button>
+        <button class="small-btn" id="nextPage" onclick="changePage(1)" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- TRACKING -->
+
+<section class="page" id="tracking">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">ORBITAL MONITORING</div>
+      <h1>Satellite Tracking</h1>
+      <p class="subtitle">
+        Tracking preparation and orbital position calculation.
+      </p>
+    </div>
+  </div>
+
+  <div class="data-banner">
+    A live satellite position requires a valid orbital element set,
+    a time reference and an SGP4 propagation calculation. This interface
+    does not substitute a schematic orbit for a measured position.
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Select Orbital Object</div>
+    </div>
+    <div class="panel-body">
+      <div class="form-grid">
+        <div class="form-field">
+          <label>NORAD CATALOGUE NUMBER</label>
+          <input id="trackingId" type="number" placeholder="Example: 25544">
+        </div>
+        <div class="form-field">
+          <label>OBJECT NAME</label>
+          <input id="trackingName" placeholder="International Space Station">
+        </div>
+        <div class="form-field full">
+          <button class="btn btn-primary" onclick="prepareTracking()">
+            Retrieve Orbital Elements
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Orbital Position Status</div>
+      <span class="tag demo">CALCULATION REQUIRED</span>
+    </div>
+    <div class="panel-body" id="trackingResult">
+      <div class="detail-empty">
+        No satellite selected.<br>
+        Enter a NORAD identification number to retrieve orbital information.
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Tracking Methodology</div>
+    </div>
+    <div class="panel-body">
+      <div class="info-list">
+        <div class="info-row">
+          <span>Orbital source</span>
+          <span>CelesTrak GP data</span>
+        </div>
+        <div class="info-row">
+          <span>Propagation algorithm</span>
+          <span>SGP4</span>
+        </div>
+        <div class="info-row">
+          <span>Coordinate reference</span>
+          <span>Earth-centred inertial / terrestrial</span>
+        </div>
+        <div class="info-row">
+          <span>Position accuracy</span>
+          <span>Dependent on orbital elements and epoch</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- OBJECT INTELLIGENCE -->
+
+<section class="page" id="object">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">OBJECT INVESTIGATION</div>
+      <h1>Object Intelligence</h1>
+      <p class="subtitle">
+        Examine catalogue identity and orbital parameters.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Object Search</div>
+    </div>
+    <div class="panel-body">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>OBJECT NAME OR NORAD NUMBER</label>
+          <input id="objectSearch" placeholder="Enter satellite name or NORAD ID">
+        </div>
+        <div class="form-field full">
+          <button class="btn btn-primary" onclick="inspectObject()">
+            Investigate Object
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="objectDetails">
+    <div class="panel">
+      <div class="detail-empty">
+        Search for an object to display its available intelligence record.
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- CLASSIFICATION -->
+
+<section class="page" id="classification">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">OBJECT TAXONOMY</div>
+      <h1>Object Classification</h1>
+      <p class="subtitle">
+        Classification categories used in the orbital catalogue.
+      </p>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+
+    <div class="feature-card">
+      <div class="feature-icon">🛰</div>
+      <h3>Payload</h3>
+      <p>Operational and non-operational spacecraft, satellites and other mission payloads.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🚀</div>
+      <h3>Rocket Body</h3>
+      <p>Launch vehicle stages and associated orbital launch hardware.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">◇</div>
+      <h3>Debris</h3>
+      <p>Fragmented objects and other artificial material remaining in orbit.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">◎</div>
+      <h3>Unknown</h3>
+      <p>Objects without a reliable classification in the retrieved source record.</p>
+    </div>
+
+  </div>
+
+  <div class="panel" style="margin-top:22px">
+    <div class="panel-header">
+      <div class="panel-title">Classification Distribution</div>
+    </div>
+    <div class="panel-body" id="classificationStats">
+      <div class="detail-empty">
+        Classification statistics will appear after catalogue retrieval.
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- DATA SOURCES -->
+
+<section class="page" id="sources">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">DATA INFRASTRUCTURE</div>
+      <h1>Data Sources</h1>
+      <p class="subtitle">
+        External sources and their role in the platform.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">CelesTrak — General Perturbations</div>
+      <span class="tag">PRIMARY SOURCE</span>
+    </div>
+    <div class="panel-body">
+      <p class="subtitle">
+        Publicly accessible orbital element sets and satellite catalogue
+        information. Availability and update frequency are determined by
+        the external provider.
+      </p>
+      <br>
+      <div class="info-row">
+        <span>Provider</span>
+        <span>CelesTrak</span>
+      </div>
+      <div class="info-row">
+        <span>Data format</span>
+        <span>JSON / OMM</span>
+      </div>
+      <div class="info-row">
+        <span>Service</span>
+        <span><a href="https://celestrak.org" target="_blank" rel="noopener" style="color:var(--cyan)">celestrak.org</a></span>
+      </div>
+      <div class="info-row">
+        <span>Connection</span>
+        <span id="sourceStatus">Not tested</span>
+      </div>
+      <br>
+      <button class="btn" onclick="loadCatalogue()">Test and Retrieve Data</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Additional Reference Sources</div>
+    </div>
+    <div class="panel-body">
+      <div class="info-row">
+        <span>Space-Track</span>
+        <span>Account-based catalogue access</span>
+      </div>
+      <div class="info-row">
+        <span>NASA</span>
+        <span>Space science and mission references</span>
+      </div>
+      <div class="info-row">
+        <span>ESA</span>
+        <span>European space and debris information</span>
+      </div>
+      <div class="info-row">
+        <span>US Space Force</span>
+        <span>Space domain awareness references</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- METHODOLOGY -->
+
+<section class="page" id="methodology">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">SCIENTIFIC FRAMEWORK</div>
+      <h1>Methodology & Data Integrity</h1>
+      <p class="subtitle">
+        Principles governing the acquisition, processing and presentation
+        of orbital information.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Information Classification</div>
+    </div>
+    <div class="panel-body">
+      <div class="info-row">
+        <span>Retrieved information</span>
+        <span>Obtained from an identified external source</span>
+      </div>
+      <div class="info-row">
+        <span>Calculated information</span>
+        <span>Derived using documented algorithms</span>
+      </div>
+      <div class="info-row">
+        <span>Unavailable information</span>
+        <span>Not retrieved or not reliably established</span>
+      </div>
+      <div class="info-row">
+        <span>Illustrative information</span>
+        <span>Visual demonstration, not observational data</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Orbital Data Processing</div>
+    </div>
+    <div class="panel-body">
+      <p class="subtitle">
+        Two-Line Element (TLE) and Orbit Mean-Elements Message (OMM)
+        records describe orbital parameters at a specified epoch.
+        The Simplified General Perturbations 4 (SGP4) model propagates
+        suitable orbital elements to estimate satellite positions.
+      </p>
+      <br>
+      <p class="subtitle">
+        A catalogue record alone does not establish a real-time position.
+        Position calculations require valid orbital elements, propagation
+        and appropriate coordinate transformations. Accuracy is affected
+        by element age, orbital perturbations and source quality.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Limitations</div>
+    </div>
+    <div class="panel-body">
+      <ul style="padding-left:20px;color:var(--muted);font-size:11px;line-height:2.1">
+        <li>External data services may be unavailable.</li>
+        <li>Catalogue completeness depends on the selected provider.</li>
+        <li>Orbital elements become less reliable as they age.</li>
+        <li>SGP4 estimates are not equivalent to direct radar observations.</li>
+        <li>High-precision collision assessment requires additional data and specialised analysis.</li>
+        <li>This platform does not claim official government or space-agency authority.</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="page" id="about">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">PLATFORM IDENTITY</div>
+      <h1>About AAMUSH ORBITAL ATLAS</h1>
+      <p class="subtitle">
+        Independent satellite and orbital-object intelligence.
+      </p>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">AAMUSH TECHNOLOGIES TANZANIA LTD.</div>
+    <h1>A Structured View of Earth's Orbital Environment.</h1>
+    <p>
+      AAMUSH ORBITAL ATLAS is an independent digital platform designed
+      to organise, explore and analyse publicly accessible satellite
+      and orbital-object information.
+    </p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Platform Information</div>
+    </div>
+    <div class="panel-body">
+      <div class="info-row">
+        <span>Platform</span>
+        <span>AAMUSH ORBITAL ATLAS</span>
+      </div>
+      <div class="info-row">
+        <span>Developer</span>
+        <span>AAMUSH Technologies Tanzania Ltd.</span>
+      </div>
+      <div class="info-row">
+        <span>Version</span>
+        <span>1.0.0</span>
+      </div>
+      <div class="info-row">
+        <span>Deployment</span>
+        <span>GitHub Pages</span>
+      </div>
+      <div class="info-row">
+        <span>Platform category</span>
+        <span>Independent orbital intelligence</span>
+      </div>
+      <div class="info-row">
+        <span>Data policy</span>
+        <span>Source attribution and transparency</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</div>
+
+<footer class="footer">
+  <strong>AAMUSH ORBITAL ATLAS</strong><br>
+  Independent satellite and orbital-object intelligence platform.<br>
+  Catalogue information is subject to external data availability.
+  This platform is not an official space-agency tracking service.<br>
+  © 2026 AAMUSH TECHNOLOGIES TANZANIA LTD.
+</footer>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ==========================================
+   AAMUSH ORBITAL ATLAS
+   Application configuration
+========================================== */
+
+const CONFIG = {
+  version: "1.0.0",
+  provider: "CelesTrak",
+  catalogueURL:
+    "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=json",
+  objectURL:
+    "https://celestrak.org/NORAD/elements/gp.php?CATNR={ID}&FORMAT=json",
+  pageSize: 20,
+  requestTimeout: 20000
+};
+
+let catalogue = [];
+let filteredCatalogue = [];
+let currentPage = 1;
+let selectedObject = null;
+let loading = false;
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+const pageNames = {
+  overview: "Overview",
+  catalogue: "Orbital Catalogue",
+  tracking: "Satellite Tracking",
+  object: "Object Intelligence",
+  classification: "Object Classification",
+  sources: "Data Sources",
+  methodology: "Methodology",
+  about: "About the Atlas"
+};
+
+function navigate(page) {
+  if (!pageNames[page]) return;
+
+  document.querySelectorAll(".page").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  const target = document.getElementById(page);
+  if (target) target.classList.add("active");
+
+  document.querySelectorAll(".nav-item").forEach(el => {
+    el.classList.toggle("active", el.dataset.page === page);
+  });
+
+  document.getElementById("breadcrumb").textContent = pageNames[page];
+
+  document.getElementById("sidebar").classList.remove("open");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if (page === "catalogue") renderCatalogue();
+  if (page === "classification") renderClassification();
+}
+
+document.querySelectorAll(".nav-item").forEach(button => {
+  button.addEventListener("click", () => {
+    navigate(button.dataset.page);
+  });
+});
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
+/* ==========================================
+   CLOCK
+========================================== */
+
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toISOString().substring(11,19) + " UTC";
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+/* ==========================================
+   UTILITIES
+========================================== */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  setTimeout(() => {
+    toast.style.display = "none";
+  },4500);
+}
+
+function formatNumber(value) {
+  return Number(value).toLocaleString("en-US");
+}
+
+function numeric(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+function getObjectId(object) {
+  return String(object.NORAD_CAT_ID ?? object.NORAD_ID ?? object.OBJECT_ID ?? "");
+}
+
+function getObjectName(object) {
+  return object.OBJECT_NAME ?? object.name ?? "Unnamed object";
+}
+
+function getObjectClass(object) {
+  const value = String(object.OBJECT_TYPE ?? object.OBJECT_TYPE_NAME ?? "UNKNOWN")
+    .toUpperCase();
+
+  if (value.includes("PAYLOAD")) return "PAYLOAD";
+  if (value.includes("ROCKET")) return "ROCKET BODY";
+  if (value.includes("DEBRIS")) return "DEBRIS";
+  return "UNKNOWN";
+}
+
+function formatValue(value, suffix = "") {
+  const n = numeric(value);
+  return n === null ? "Unavailable" : n.toFixed(2) + suffix;
+}
+
+/* ==========================================
+   EXTERNAL DATA RETRIEVAL
+========================================== */
+
+async function fetchWithTimeout(url) {
+  const controller = new AbortController();
+
+  const timeout = setTimeout(
+    () => controller.abort(),
+    CONFIG.requestTimeout
+  );
+
+  try {
+    const response = await fetch(url, {
+      method:"GET",
+      headers:{"Accept":"application/json"},
+      signal:controller.signal,
+      cache:"no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Provider returned HTTP " + response.status);
+    }
+
+    return await response.json();
+
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function loadCatalogue() {
+  if (loading) return;
+
+  loading = true;
+
+  const status = document.getElementById("connectionStatus");
+  const sourceStatus = document.getElementById("sourceStatus");
+
+  status.textContent = "CONNECTING";
+  sourceStatus.textContent = "Request in progress";
+
+  document.getElementById("catalogueTable").innerHTML =
+    `<tr><td colspan="7" class="empty-state">
+      <span class="loading"></span><br><br>
+      Retrieving orbital catalogue...
+    </td></tr>`;
+
+  try {
+    const data = await fetchWithTimeout(CONFIG.catalogueURL);
+
+    if (!Array.isArray(data)) {
+      throw new Error("Unexpected catalogue response format.");
+    }
+
+    catalogue = data
+      .filter(item => item && getObjectName(item))
+      .map(item => ({
+        ...item,
+        _source:"CELESTRAK",
+        _class:getObjectClass(item)
+      }));
+
+    filteredCatalogue = [...catalogue];
+    currentPage = 1;
+
+    status.textContent = "CONNECTED";
+    sourceStatus.textContent = "Successfully retrieved";
+    document.getElementById("availability").textContent = "ONLINE";
+
+    document.getElementById("totalObjects").textContent =
+      formatNumber(catalogue.length);
+
+    const active = catalogue.filter(
+      x => x._class === "PAYLOAD"
+    ).length;
+
+    const debris = catalogue.filter(
+      x => x._class === "DEBRIS"
+    ).length;
+
+    document.getElementById("activeObjects").textContent =
+      formatNumber(active);
+
+    document.getElementById("debrisObjects").textContent =
+      formatNumber(debris);
+
+    document.getElementById("catalogueStatus").textContent =
+      "Successfully retrieved records";
+
+    document.getElementById("lastUpdated").textContent =
+      "Updated " + new Date().toLocaleTimeString();
+
+    applyFilters();
+    renderRecent();
+    renderClassification();
+
+    showToast(
+      "Catalogue successfully retrieved: " +
+      formatNumber(catalogue.length) + " records."
+    );
+
+  } catch (error) {
+
+    status.textContent = "UNAVAILABLE";
+    sourceStatus.textContent = "Connection failed";
+    document.getElementById("availability").textContent = "OFFLINE";
+
+    document.getElementById("catalogueStatus").textContent =
+      "External source unavailable";
+
+    document.getElementById("lastUpdated").textContent =
+      "Retrieval unsuccessful";
+
+    document.getElementById("catalogueTable").innerHTML =
+      `<tr><td colspan="7" class="empty-state">
+      Catalogue retrieval failed.<br><br>
+      ${escapeHTML(error.message)}<br><br>
+      Check your internet connection or try again.
+      </td></tr>`;
+
+    showToast("Catalogue unavailable. No fabricated records were inserted.");
+
+  } finally {
+    loading = false;
+  }
+}
+
+/* ==========================================
+   SEARCH AND FILTERING
+========================================== */
+
+function applyFilters() {
+  const query = (
+    document.getElementById("searchInput")?.value || ""
+  ).trim().toLowerCase();
+
+  const classification =
+    document.getElementById("classFilter")?.value || "all";
+
+  const sort =
+    document.getElementById("sortFilter")?.value || "name";
+
+  filteredCatalogue = catalogue.filter(object => {
+    const name = getObjectName(object).toLowerCase();
+    const id = getObjectId(object).toLowerCase();
+
+    const matchesSearch =
+      name.includes(query) || id.includes(query);
+
+    const matchesClass =
+      classification === "all" ||
+      object._class === classification;
+
+    return matchesSearch && matchesClass;
+  });
+
+  if (sort === "name") {
+    filteredCatalogue.sort((a,b) =>
+      getObjectName(a).localeCompare(getObjectName(b))
+    );
+  }
+
+  if (sort === "reverse") {
+    filteredCatalogue.sort((a,b) =>
+      getObjectName(b).localeCompare(getObjectName(a))
+    );
+  }
+
+  if (sort === "id") {
+    filteredCatalogue.sort((a,b) =>
+      Number(getObjectId(a)) - Number(getObjectId(b))
+    );
+  }
+
+  currentPage = 1;
+  renderCatalogue();
+}
+
+function renderCatalogue() {
+  const tbody = document.getElementById("catalogueTable");
+  if (!tbody) return;
+
+  if (!filteredCatalogue.length) {
+    tbody.innerHTML = `
+      <tr><td colspan="7" class="empty-state">
+        ${catalogue.length
+          ? "No matching objects found."
+          : "No catalogue records available. Retrieve data from the external provider."}
+      </td></tr>`;
+
+    updatePagination();
+    return;
+  }
+
+  const start = (currentPage - 1) * CONFIG.pageSize;
+
+  const records = filteredCatalogue.slice(
+    start,
+    start + CONFIG.pageSize
+  );
+
+  tbody.innerHTML = records.map(object => {
+    const name = escapeHTML(getObjectName(object));
+    const id = escapeHTML(getObjectId(object));
+    const classification = escapeHTML(object._class);
+
+    return `
+      <tr>
+        <td>
+          <div class="object-name">${name}</div>
+          <div class="object-id">NORAD ${id}</div>
+        </td>
+        <td>${id || "Unavailable"}</td>
+        <td><span class="tag">${classification}</span></td>
+        <td>${formatValue(object.INCLINATION,"°")}</td>
+        <td>${formatValue(object.PERIOD," min")}</td>
+        <td><span class="tag">CELESTRAK</span></td>
+        <td>
+          <button class="table-action"
+            onclick="showObjectById('${id}')">Inspect →</button>
+        </td>
+      </tr>`;
+  }).join("");
+
+  updatePagination();
+}
+
+function updatePagination() {
+  const total = filteredCatalogue.length;
+  const pages = Math.max(1,Math.ceil(total/CONFIG.pageSize));
+
+  document.getElementById("pageInfo").textContent =
+    total
+      ? `Showing ${Math.min(total,(currentPage-1)*CONFIG.pageSize+1)}–${Math.min(total,currentPage*CONFIG.pageSize)} of ${formatNumber(total)} records`
+      : "No records";
+
+  document.getElementById("previousPage").disabled =
+    currentPage <= 1;
+
+  document.getElementById("nextPage").disabled =
+    currentPage >= pages;
+}
+
+function changePage(direction) {
+  const pages = Math.max(
+    1,
+    Math.ceil(filteredCatalogue.length / CONFIG.pageSize)
+  );
+
+  currentPage = Math.min(
+    pages,
+    Math.max(1,currentPage + direction)
+  );
+
+  renderCatalogue();
+}
+
+/* ==========================================
+   RECENT RECORDS
+========================================== */
+
+function renderRecent() {
+  const tbody = document.getElementById("recentTable");
+
+  const records = catalogue.slice(0,6);
+
+  if (!records.length) {
+    tbody.innerHTML = `
+      <tr><td colspan="3" class="empty-state">
+        No retrieved records available.
+      </td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = records.map(object => `
+    <tr>
+      <td>
+        <div class="object-name">
+          ${escapeHTML(getObjectName(object))}
+        </div>
+      </td>
+      <td>${escapeHTML(getObjectId(object))}</td>
+      <td><span class="tag">${escapeHTML(object._class)}</span></td>
+    </tr>
+  `).join("");
+}
+
+/* ==========================================
+   CLASSIFICATION STATISTICS
+========================================== */
+
+function renderClassification() {
+  const container = document.getElementById("classificationStats");
+  if (!container) return;
+
+  if (!catalogue.length) {
+    container.innerHTML = `
+      <div class="detail-empty">
+        No classification statistics available.
+      </div>`;
+    return;
+  }
+
+  const categories = [
+    "PAYLOAD",
+    "ROCKET BODY",
+    "DEBRIS",
+    "UNKNOWN"
+  ];
+
+  const counts = {};
+
+  categories.forEach(category => {
+    counts[category] = catalogue.filter(
+      item => item._class === category
+    ).length;
+  });
+
+  container.innerHTML = categories.map(category => {
+    const count = counts[category];
+    const percentage = catalogue.length
+      ? count / catalogue.length * 100
+      : 0;
+
+    return `
+      <div style="margin-bottom:19px">
+        <div class="info-row">
+          <span>${category}</span>
+          <span>${formatNumber(count)} (${percentage.toFixed(1)}%)</span>
+        </div>
+        <div style="height:7px;background:#1b3446;border-radius:5px;overflow:hidden">
+          <div style="height:100%;width:${percentage}%;background:#42c9e8;border-radius:5px"></div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+/* ==========================================
+   OBJECT INTELLIGENCE
+========================================== */
+
+function showObjectById(id) {
+  const object = catalogue.find(
+    item => getObjectId(item) === String(id)
+  );
+
+  if (!object) {
+    showToast("Object not found in the retrieved catalogue.");
+    return;
+  }
+
+  selectedObject = object;
+  navigate("object");
+  displayObject(object);
+}
+
+function inspectObject() {
+  const query = document.getElementById("objectSearch")
+    .value.trim().toLowerCase();
+
+  if (!query) {
+    showToast("Enter an object name or NORAD number.");
+    return;
+  }
+
+  const object = catalogue.find(item =>
+    getObjectId(item).toLowerCase() === query ||
+    getObjectName(item).toLowerCase().includes(query)
+  );
+
+  if (!object) {
+    document.getElementById("objectDetails").innerHTML = `
+      <div class="panel">
+        <div class="detail-empty">
+          No matching object was found in the currently retrieved catalogue.
+          <br><br>
+          Retrieve the catalogue or check the identification number.
+        </div>
+      </div>`;
+    return;
+  }
+
+  selectedObject = object;
+  displayObject(object);
+}
+
+function displayObject(object) {
+  const details = document.getElementById("objectDetails");
+
+  const fields = [
+    ["Object name",getObjectName(object)],
+    ["NORAD catalogue number",getObjectId(object)],
+    ["Object classification",object._class],
+    ["International designator",object.OBJECT_ID],
+    ["Epoch",object.EPOCH],
+    ["Inclination",formatValue(object.INCLINATION,"°")],
+    ["Right ascension of ascending node",formatValue(object.RA_OF_ASC_NODE,"°")],
+    ["Eccentricity",object.ECCENTRICITY ?? "Unavailable"],
+    ["Argument of pericentre",formatValue(object.ARG_OF_PERICENTER,"°")],
+    ["Mean anomaly",formatValue(object.MEAN_ANOMALY,"°")],
+    ["Mean motion",formatValue(object.MEAN_MOTION," rev/day")],
+    ["Orbital period",formatValue(object.PERIOD," minutes")],
+    ["Source",object._source || "Unknown"]
+  ];
+
+  details.innerHTML = `
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          ${escapeHTML(getObjectName(object))}
+        </div>
+        <span class="tag">RETRIEVED RECORD</span>
+      </div>
+      <div class="panel-body">
+        <div class="detail-grid">
+          <div>
+            ${fields.map(([label,value]) => `
+              <div class="info-row">
+                <span>${escapeHTML(label)}</span>
+                <span>${escapeHTML(value ?? "Unavailable")}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div>
+            <div class="orbit-visual" style="border-radius:8px">
+              <div class="orbit-circle"></div>
+              <div class="earth"></div>
+              <div class="orbit-caption">SCHEMATIC — NOT A LIVE POSITION</div>
+            </div>
+            <br>
+            <button class="btn btn-primary"
+              onclick="openTracking('${escapeHTML(getObjectId(object))}','${escapeHTML(getObjectName(object))}')">
+              Prepare Tracking →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function openTracking(id,name) {
+  document.getElementById("trackingId").value = id;
+  document.getElementById("trackingName").value = name;
+  navigate("tracking");
+}
+
+/* ==========================================
+   ORBITAL ELEMENT RETRIEVAL
+========================================== */
+
+async function prepareTracking() {
+  const id = document.getElementById("trackingId").value.trim();
+  const name = document.getElementById("trackingName").value.trim();
+
+  if (!id || !/^\d+$/.test(id)) {
+    showToast("Enter a valid numeric NORAD catalogue number.");
+    return;
+  }
+
+  const result = document.getElementById("trackingResult");
+
+  result.innerHTML = `
+    <div class="detail-empty">
+      <span class="loading"></span><br><br>
+      Retrieving orbital elements...
+    </div>`;
+
+  try {
+    const url = CONFIG.objectURL.replace("{ID}",encodeURIComponent(id));
+    const data = await fetchWithTimeout(url);
+
+    if (!Array.isArray(data) || !data.length) {
+      throw new Error("No orbital element record returned.");
+    }
+
+    const object = {
+      ...data[0],
+      _source:"CELESTRAK",
+      _class:getObjectClass(data[0])
+    };
+
+    selectedObject = object;
+
+    result.innerHTML = `
+      <div class="info-list">
+        <div class="info-row">
+          <span>Object</span>
+          <span>${escapeHTML(getObjectName(object))}</span>
+        </div>
+        <div class="info-row">
+          <span>NORAD ID</span>
+          <span>${escapeHTML(getObjectId(object))}</span>
+        </div>
+        <div class="info-row">
+          <span>Epoch</span>
+          <span>${escapeHTML(object.EPOCH || "Unavailable")}</span>
+        </div>
+        <div class="info-row">
+          <span>Inclination</span>
+          <span>${formatValue(object.INCLINATION,"°")}</span>
+        </div>
+        <div class="info-row">
+          <span>Mean motion</span>
+          <span>${formatValue(object.MEAN_MOTION," rev/day")}</span>
+        </div>
+        <div class="info-row">
+          <span>Eccentricity</span>
+          <span>${escapeHTML(object.ECCENTRICITY ?? "Unavailable")}</span>
+        </div>
+      </div>
+      <br>
+      <div class="data-banner">
+        ORBITAL ELEMENTS RETRIEVED SUCCESSFULLY.
+        These parameters have not yet been propagated to calculate
+        a current position. A validated SGP4 implementation is
+        required for that operation.
+      </div>`;
+
+    if (name && !document.getElementById("trackingName").value) {
+      document.getElementById("trackingName").value =
+        getObjectName(object);
+    }
+
+    showToast("Orbital elements retrieved.");
+
+  } catch(error) {
+    result.innerHTML = `
+      <div class="detail-empty">
+        Orbital element retrieval unsuccessful.<br><br>
+        ${escapeHTML(error.message)}<br><br>
+        No position has been fabricated.
+      </div>`;
+
+    showToast("Unable to retrieve orbital elements.");
+  }
+}
+
+/* ==========================================
+   INITIALISATION
+========================================== */
+
+function initialiseAtlas() {
+  document.getElementById("totalObjects").textContent = "—";
+  document.getElementById("activeObjects").textContent = "—";
+  document.getElementById("debrisObjects").textContent = "—";
+
+  document.getElementById("connectionStatus").textContent =
+    "READY";
+
+  // Retrieve actual data after the interface has loaded.
+  loadCatalogue();
+}
+
+initialiseAtlas();
+
+</script>
+</body>
+</html>
